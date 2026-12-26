@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!DOCTYPE kpartgui SYSTEM "kpartgui.dtd">
-<kpartgui name="kdenlive" version="254" translationDomain="kdenlive">
+<kpartgui name="kdenlive" version="255" translationDomain="kdenlive">
   <MenuBar>
     <Menu name="file">
       <Action name="file_new"/>
@@ -40,19 +40,29 @@
       <Action name="project_find"/>
       <Action name="project_find_next"/>
     </Menu>
-    <Menu name="view" noMerge="1">
-      <text>View</text>
-      <Action name="fullscreen"/>
+    <Menu name="tool">
+      <text>Trim</text>
+      <Action name="normal_mode"/>
+      <Action name="overwrite_mode"/>
+      <Action name="insert_mode"/>
       <Separator/>
-      <Action name="load_layouts"/>
-      <Action name="save_layout"/>
-      <Action name="manage_layout"/>
-      <Action name="show_titlebars"/>
+      <Action name="select_tool"/>
+      <Action name="razor_tool"/>
+      <Action name="spacer_tool"/>
+      <Action name="slip_tool"/>
+      <Action name="ripple_tool"/>
+      <Action name="multicam_tool"/>
+    </Menu>
+    <Menu name="settings">
+      <Action name="manage_cache"/>
+      <Action name="run_wizard"/>
+      <Action name="reset_config"/>
       <Separator/>
-      <ActionList name="dock_actions"/>
+      <Action name="themes_menu"/>
+      <Action name="styles_menu"/>
     </Menu>
     <Menu name="go" noMerge="1">
-      <text>Media</text>
+      <text>Clip</text>
       <Menu name="add_media">
         <text>Add Media</text>
         <Action name="add_clip"/>
@@ -102,7 +112,7 @@
       <Action name="project_clean"/>
     </Menu>
     <Menu name="sequence">
-      <text>Sequence</text>
+      <text>Modify</text>
       <Action name="sequence_next"/>
       <Action name="sequence_previous"/>
       <Separator/>
@@ -225,21 +235,19 @@
       <Action name="view_zoom_out"/>
       <Action name="zoom_fit"/>
     </Menu>
-    <Menu name="tool">
-      <text>Tool</text>
-      <Action name="normal_mode"/>
-      <Action name="overwrite_mode"/>
-      <Action name="insert_mode"/>
+    <Menu name="view" noMerge="1">
+      <text>View</text>
+      <Action name="fullscreen"/>
       <Separator/>
-      <Action name="select_tool"/>
-      <Action name="razor_tool"/>
-      <Action name="spacer_tool"/>
-      <Action name="slip_tool"/>
-      <Action name="ripple_tool"/>
-      <Action name="multicam_tool"/>
+      <Action name="load_layouts"/>
+      <Action name="save_layout"/>
+      <Action name="manage_layout"/>
+      <Action name="show_titlebars"/>
+      <Separator/>
+      <ActionList name="dock_actions"/>
     </Menu>
     <Menu name="monitor">
-      <text>Monitor</text>
+      <text>Window</text>
       <Action name="switch_monitor"/>
       <Action name="focus_timecode"/>
       <Separator/>
@@ -310,7 +318,7 @@
       </Menu>
     </Menu>
     <Menu name="markers">
-      <text>Markers</text>
+      <text>Mark</text>
       <Action name="add_marker_guide_quickly"/>
       <Separator/>
       <Action name="add_clip_marker"/>
@@ -340,14 +348,6 @@
       <Action name="search_guide"/>
       <Action name="export_guides"/>
       <Separator/>
-    </Menu>
-    <Menu name="settings">
-      <Action name="manage_cache"/>
-      <Action name="run_wizard"/>
-      <Action name="reset_config"/>
-      <Separator/>
-      <Action name="themes_menu"/>
-      <Action name="styles_menu"/>
     </Menu>
     <Menu name="help">
       <Action name="copy_debuginfo"/>
