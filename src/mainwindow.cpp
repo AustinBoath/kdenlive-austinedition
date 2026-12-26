@@ -301,10 +301,11 @@ void MainWindow::init()
     spectrumDock->close();
 
     // Add monitors here to keep them at the right of the window
-    m_clipMonitorDock = addDock(i18n("Clip Monitor"), QStringLiteral("clipmonitor"), m_clipMonitor, KDDockWidgets::Location_OnRight, m_projectBinDock);
+    m_clipMonitorDock = addDock(i18n("Source"), QStringLiteral("clipmonitor"), m_clipMonitor, KDDockWidgets::Location_OnRight, m_projectBinDock);
     m_projectMonitorDock =
-        addDock(i18n("Viewer"), QStringLiteral("projectmonitor"), m_projectMonitor, KDDockWidgets::Location_OnRight, m_clipMonitorDock);
+        addDock(i18n("Viewer"), QStringLiteral("projectmonitor"), m_projectMonitor, KDDockWidgets::Location_None, m_clipMonitorDock);
 
+    m_clipMonitorDock->addDockWidgetAsTab(m_projectMonitorDock);
     m_clipMonitorDock->addDockWidgetAsTab(dockLib);
     pCore->bin()->buildPropertiesDock(m_clipMonitorDock);
     m_projectMonitorDock->addDockWidgetAsTab(dockText);
