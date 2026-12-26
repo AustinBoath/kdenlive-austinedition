@@ -305,7 +305,6 @@ void MainWindow::init()
     m_projectMonitorDock =
         addDock(i18n("Viewer"), QStringLiteral("projectmonitor"), m_projectMonitor, KDDockWidgets::Location_None, m_clipMonitorDock);
 
-    m_clipMonitorDock->addDockWidgetAsTab(m_projectMonitorDock);
     m_clipMonitorDock->addDockWidgetAsTab(dockLib);
     pCore->bin()->buildPropertiesDock(m_clipMonitorDock);
     m_projectMonitorDock->addDockWidgetAsTab(dockText);
