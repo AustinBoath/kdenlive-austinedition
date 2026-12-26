@@ -10,7 +10,11 @@ jobs:
   build:
     runs-on: windows-2022
     timeout-minutes: 300
+    env:
+      TEMP: D:\aetmp
+      TMP: D:\aetmp
     steps:
+      - run: New-Item -ItemType Directory -Force D:/aetmp
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
