@@ -1,0 +1,14 @@
+name: Austin Edition Windows
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cmake --version
+          if (!(Test-Path src/mainwindow.cpp)) { throw 'Missing Kdenlive sources' }
