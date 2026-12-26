@@ -20,6 +20,7 @@ jobs:
       - name: Bootstrap KDE Craft
         shell: pwsh
         run: |
+          python -m pip install certifi
           Invoke-WebRequest https://raw.githubusercontent.com/KDE/craft/master/setup/CraftBootstrap.py -OutFile D:/bootstrap.py
           python D:/bootstrap.py --prefix D:/C --use-defaults
       - name: Compile fork and package with NSIS
@@ -38,6 +39,9 @@ jobs:
           $dest = (Invoke-Craft -q --get 'packageDestinationDir()' virtual/base | Select-Object -Last 1).Trim()
           $exe = @(Get-ChildItem $dest -Recurse -Filter '*kdenlive*.exe')
           if ($exe.Count -ne 1) { throw "Expected a single Kdenlive installer in $dest" }
+          if (!(Test-Path D:/C/bin/kdenlive.exe)) { throw 'Missing installed executable' }
+          $version = & D:/C/bin/kdenlive.exe --version 2>&1 | Out-String
+          if ($LASTEXITCODE -or $version -notmatch 'kdenlive') { throw "Version check failed: $version" }
           $name = 'Kdenlive-AustinEdition-x64.exe'
           Copy-Item $exe[0].FullName $name
           (Get-FileHash $name).Hash + "  $name" | Set-Content "$name.sha256" -Encoding ascii
