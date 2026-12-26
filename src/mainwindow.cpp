@@ -269,7 +269,7 @@ void MainWindow::init()
     m_timelineDock = addDock(i18n("Timeline"), QStringLiteral("timeline"), m_timelineToolBarContainer, KDDockWidgets::Location_OnBottom, nullptr);
 
     // Project bin
-    m_projectBinDock = addDock(i18n("Project Bin"), QStringLiteral("project_bin"), pCore->bin(), KDDockWidgets::Location_OnTop, m_timelineDock);
+    m_projectBinDock = addDock(i18n("Browser"), QStringLiteral("project_bin"), pCore->bin(), KDDockWidgets::Location_OnTop, m_timelineDock);
 
     auto dockLib = addDock(i18n("Library"), QStringLiteral("library"), pCore->library(), KDDockWidgets::Location_OnRight);
     dockLib->close();
@@ -303,7 +303,7 @@ void MainWindow::init()
     // Add monitors here to keep them at the right of the window
     m_clipMonitorDock = addDock(i18n("Clip Monitor"), QStringLiteral("clipmonitor"), m_clipMonitor, KDDockWidgets::Location_OnRight, m_projectBinDock);
     m_projectMonitorDock =
-        addDock(i18n("Project Monitor"), QStringLiteral("projectmonitor"), m_projectMonitor, KDDockWidgets::Location_OnRight, m_clipMonitorDock);
+        addDock(i18n("Viewer"), QStringLiteral("projectmonitor"), m_projectMonitor, KDDockWidgets::Location_OnRight, m_clipMonitorDock);
 
     m_clipMonitorDock->addDockWidgetAsTab(dockLib);
     pCore->bin()->buildPropertiesDock(m_clipMonitorDock);
@@ -333,7 +333,7 @@ void MainWindow::init()
 
     const QSize stackSize(firstWindowSize.width() * 0.3, 0);
     m_effectStackDock =
-        addDock(i18n("Effect/Composition Stack"), QStringLiteral("effect_stack"), m_assetPanel, KDDockWidgets::Location_OnRight, m_timelineDock, stackSize);
+        addDock(i18n("Inspector"), QStringLiteral("effect_stack"), m_assetPanel, KDDockWidgets::Location_OnRight, m_projectMonitorDock, stackSize);
     connect(pCore.get(), &Core::requestShowBinEffectStack, m_assetPanel, &AssetPanel::showEffectStack);
     connect(m_assetPanel, &AssetPanel::doSplitEffect, m_projectMonitor, &Monitor::slotSwitchCompare);
     connect(m_assetPanel, &AssetPanel::doSplitBinEffect, m_clipMonitor, &Monitor::slotSwitchCompare);
@@ -558,6 +558,47 @@ void MainWindow::init()
 
     // Since not all widgets are added yet, don't use the Save flag now
     setupGUI(KXmlGuiWindow::ToolBar | KXmlGuiWindow::StatusBar | KXmlGuiWindow::Create);
+
+    // Austin Edition: retain the original actions, including their enabled state.
+    setStyleSheet(QStringLiteral(
+        "QMenuBar,QToolBar,QStatusBar {background:#28282b;color:#eee;border:0;padding:3px}"
+        "QMenuBar::item {padding:4px 9px;background:transparent}"
+        "QMenuBar::item:selected,QMenu::item:selected {background:#1268c6;color:white;border-radius:4px}"
+        "QMenu {background:#303033;color:#eee;border:1px solid #505054;padding:5px}"
+        "QMenu::item {padding:5px 30px 5px 24px}"
+        "QMenu::item:disabled,QToolButton:disabled {color:#909094}"
+        "QMenu::separator {background:#505054;height:1px;margin:4px}"
+        "QToolButton {background:#38383b;color:#eee;border:1px solid #222;border-radius:5px;padding:3px}"
+        "QToolButton:hover {background:#505054} QToolButton:checked {background:#1869bc}"
+        "QTreeView,QListView {background:#1e1e20;alternate-background-color:#262628;color:#eee;selection-background-color:#215da5;selection-color:white}"
+        "QTabBar::tab {background:#252527;color:#bbb;padding:5px 10px}"
+        "QTabBar::tab:selected {background:#444447;color:white}"
+        "QSplitter::handle {background:#101011}"));
+    auto *bar = menuBar();
+    bar->setNativeMenuBar(false);
+    auto *appMenu = new QMenu(QStringLiteral("Austin Edition"), bar);
+    bar->insertMenu(bar->actions().value(0), appMenu);
+    for (const auto &id : {QStringLiteral("help_about_app"), QStringLiteral("options_configure"), QStringLiteral("file_quit")}) {
+        if (auto *item = actionCollection()->action(id)) {
+            appMenu->addAction(item);
+        }
+    }
+    const auto bindKey = [this](const QString &id, const QString &key) {
+        auto *target = actionCollection()->action(id);
+        if (!target) return;
+        const QKeySequence sequence(key, QKeySequence::PortableText);
+        for (auto *item : actionCollection()->actions()) {
+            auto keys = item->shortcuts();
+            if (item != target && keys.removeAll(sequence)) item->setShortcuts(keys);
+        }
+        target->setShortcut(sequence);
+    };
+    bindKey(QStringLiteral("select_tool"), QStringLiteral("A"));
+    bindKey(QStringLiteral("razor_tool"), QStringLiteral("B"));
+    bindKey(QStringLiteral("cut_timeline_clip"), QStringLiteral("Ctrl+B"));
+    bindKey(QStringLiteral("insert_to_in_point"), QStringLiteral("W"));
+    bindKey(QStringLiteral("overwrite_to_in_point"), QStringLiteral("D"));
+    bindKey(QStringLiteral("project_render"), QStringLiteral("Ctrl+E"));
 
     // Remove secondary cut shortcut conflicting with extract action
     QAction *officialCut = actionCollection()->action(KStandardAction::name(KStandardAction::Cut));
